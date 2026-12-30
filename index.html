@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Website</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">
+        <span class="logo-icon">🛍</span>
+        <span>E-Commerce <b>Website</b></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#top" class="active">Home</a>
+        <a href="#shop">Products</a>
+      </nav>
+
+      <form class="search-box" id="searchForm">
+        <input type="search" id="searchInput" placeholder="Search products by name..." aria-label="Search products" />
+      </form>
+
+      <div class="nav-actions">
+        <button class="login-btn" id="loginBtn" type="button">👤 <span>Login</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Shop Layout -->
+  <main class="container shop" id="shop">
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- Left Filter Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <h2>Filters</h2>
+        <button class="close-btn" id="closeSidebar" type="button" aria-label="Close filters">✕</button>
+      </div>
+
+      <div class="filter-block">
+        <h3>Gender</h3>
+        <label><input type="checkbox" name="gender" value="Men" /> Men <span class="count" id="cnt-Men">0</span></label>
+        <label><input type="checkbox" name="gender" value="Women" /> Women <span class="count" id="cnt-Women">0</span></label>
+        <label><input type="checkbox" name="gender" value="Unisex" /> Unisex <span class="count" id="cnt-Unisex">0</span></label>
+      </div>
+
+      <div class="filter-block">
+        <h3>Category</h3>
+        <label><input type="checkbox" name="category" value="Clothing" /> Clothing <span class="count" id="cnt-Clothing">0</span></label>
+        <label><input type="checkbox" name="category" value="Shoes" /> Shoes <span class="count" id="cnt-Shoes">0</span></label>
+        <label><input type="checkbox" name="category" value="Accessories" /> Accessories <span class="count" id="cnt-Accessories">0</span></label>
+        <label><input type="checkbox" name="category" value="Electronics" /> Electronics <span class="count" id="cnt-Electronics">0</span></label>
+      </div>
+
+      <button class="btn-outline" id="clearBtn" type="button">Clear All Filters</button>
+    </aside>
+
+    <!-- Right Product Section -->
+    <section class="products-area">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button class="filter-toggle" id="openSidebar" type="button">Filters</button>
+          <div>
+            <h1>All Products</h1>
+            <p id="resultsInfo">Loading products...</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="status" class="status" hidden></div>
+      <div id="grid" class="grid"></div>
+      <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
+    </section>
+  </main>
+
+  <!-- Compact Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> E-Commerce Website</p>
+      <div class="footer-links">
+        <button type="button" id="footerLogin">Account</button>
+        <a href="https://fakestoreapi.com/" target="_blank" rel="noopener noreferrer">Fake Store API</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="modal modal-wide" id="quickModal" hidden>
+    <button class="close-btn modal-close" data-close type="button" aria-label="Close preview">✕</button>
+    <div id="quickBody"></div>
+  </div>
+
+  <!-- Login / Account Modal -->
+  <div class="modal" id="authModal" hidden>
+    <button class="close-btn modal-close" data-close type="button" aria-label="Close login">✕</button>
+    <div id="authContent"></div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
